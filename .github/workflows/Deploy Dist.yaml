@@ -18,7 +18,6 @@ jobs:
               node-version: '26.15.1'
               cache: 'npm'
           - name: print node version
-            run: node -v
           - name: Install Dependencies
             run: npm install
           - name: run test cases
@@ -47,6 +46,11 @@ jobs:
             run: npm install
           - name: building react files
             run: npm run build
+          - name: uplading dist artifact
+            uses: actions/upload-artifact@v7
+            with:
+              name: react-dist
+              path: dist/  
           - name: Comleted job
             run: echo "job succeed"
 
@@ -54,6 +58,13 @@ jobs:
         needs: build
         runs-on: ubuntu-latest
         steps:
+          - name: Download artifecht
+            uses: actions/download-artifact@v8
+            with:
+              name: react-dist
+              path: dist/
           - name: Deploy Dist
-            run: echo 'Deployment completed'
+            run: echo 'Deployment below files'
+                 ls dist
+                 echo 'Deployment completed'
 
