@@ -18,6 +18,7 @@ jobs:
               node-version: '26.15.1'
               cache: 'npm'
           - name: print node version
+            run: node -v
           - name: Install Dependencies
             run: npm install
           - name: run test cases
