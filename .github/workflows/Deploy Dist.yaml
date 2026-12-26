@@ -24,6 +24,7 @@ jobs:
           - name: Comleted job
             run: echo "job succeed"
     build:
+        needs: test
         runs-on: ubuntu-latest
         steps:
           - name: Get Code
@@ -45,4 +46,11 @@ jobs:
             run: npm run build
           - name: Comleted job
             run: echo "job succeed"
+
+    deploy:
+        needs: build
+        runs-on: ubuntu-latest
+        steps:
+          - name: Deploy Dist
+            run: echo 'Deployment completed'
 
