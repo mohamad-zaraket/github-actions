@@ -5,14 +5,14 @@ jobs:
         runs-on: ubuntu-latest
         steps:
           - name: Get Code
-          - uses: actions/checkout@v7
+            uses: actions/checkout@v7
             # run: |
             #   echo "Cloning repo"
             #   echo "${{toJson(github)}}"
             #   git clone https://github.com/${{github.repository}}.git myfiles
             #   cd myfiles && ls
           - name: Install node js
-          - uses: actions/setup-node@v7
+            uses: actions/setup-node@v7
             with:
               node-version: '26.15.1'
           - name: print node version
@@ -22,5 +22,5 @@ jobs:
           - name: run test cases
             run: npm run test
           - name: Comleted job
-          - run: echo "job succeed"
+            run: echo "job succeed"
 
